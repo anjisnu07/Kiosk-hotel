@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f0e0a" />
+  <title>The Crown Pub — Order</title>
+
+  <!-- Prevent default touch behaviours on kiosk -->
+  <style>
+    html { touch-action: none; }
+    body { -webkit-tap-highlight-color: transparent; overscroll-behavior: none; }
+  </style>
+
+  <!-- Main stylesheet -->
+  <link rel="stylesheet" href="/static/kiosk/css/main.css" />
+
+  <!-- QR Code library (served locally) -->
+  <script src="/static/kiosk/js/qrcode.min.js"></script>
+</head>
+<body>
+
+  <!-- Single mount point — all screens render here -->
+  <div id="app">
+    <!-- Loading splash shown before JS initialises -->
+    <div class="loading-screen">
+      <span class="spinner"></span>
+      <p>Loading…</p>
+    </div>
+  </div>
+
+  <!-- ── Core (load first) ───────────────────────────────── -->
+  <script src="/static/kiosk/js/state.js"></script>
+  <script src="/static/kiosk/js/api.js"></script>
+
+  <!-- ── Components ─────────────────────────────────────── -->
+  <script src="/static/kiosk/js/components/error-modal.js"></script>
+  <script src="/static/kiosk/js/components/countdown.js"></script>
+
+  <!-- ── Utilities ──────────────────────────────────────── -->
+  <script src="/static/kiosk/js/utils/printer.js"></script>
+
+  <!-- ── Screens (order doesn't matter, all registered in app.js) ── -->
+  <script src="/static/kiosk/js/screens/welcome.js"></script>
+  <script src="/static/kiosk/js/screens/categories.js"></script>
+  <script src="/static/kiosk/js/screens/items.js"></script>
+  <script src="/static/kiosk/js/screens/item-detail.js"></script>
+  <script src="/static/kiosk/js/screens/cart.js"></script>
+  <script src="/static/kiosk/js/screens/payment.js"></script>
+  <script src="/static/kiosk/js/screens/payment-success.js"></script>
+  <script src="/static/kiosk/js/screens/order-complete.js"></script>
+
+  <!-- ── Router (load last — depends on all screens) ────── -->
+  <script src="/static/kiosk/js/app.js"></script>
+
+</body>
+</html>

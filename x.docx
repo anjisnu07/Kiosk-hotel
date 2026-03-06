@@ -1,0 +1,670 @@
+1. Product Overview
+Product Type
+
+Self-service Kiosk Ordering & Billing Platform for Pubs / Restaurants
+
+Core Idea
+
+Customers place and pay for orders themselves using a touchscreen kiosk, removing the need for counter staff to handle:
+
+menu browsing
+
+billing
+
+payment collection
+
+Staff only prepare and hand over the order.
+
+Basic Customer Flow
+
+Customer walks to kiosk
+
+Selects menu items
+
+Adds items to cart
+
+Pays using UPI / card
+
+Receipt prints automatically
+
+Customer shows receipt at counter
+
+Staff serves food/drink
+
+System Overview
+Customer
+   ↓
+Kiosk Device
+   ↓
+Flutter Kiosk Application
+   ↓
+Backend API (Python)
+   ↓
+Database
+   ↓
+Payment Gateway
+   ↓
+Admin Dashboard / Reports
+2. Product Components
+
+The complete system contains five major components
+
+Kiosk Application (Flutter)
+
+Backend API (Python)
+
+Database
+
+Admin Dashboard
+
+Payment & Device Integration
+
+3. Technology Stack
+
+You mentioned Flutter + Python, which is actually a very good choice.
+
+Frontend
+
+Flutter
+
+Used for:
+
+Kiosk application
+
+Admin dashboard (web)
+
+Flutter advantages:
+
+Runs on Windows / Android kiosks
+
+Same codebase for multiple platforms
+
+Smooth UI animations
+
+Good hardware integrations
+
+Backend
+
+Python
+
+Recommended framework:
+
+FastAPI
+
+Reasons:
+
+Extremely fast
+
+Async support
+
+Easy API design
+
+Perfect for microservices
+
+Database
+
+PostgreSQL
+
+Reasons:
+
+Reliable
+
+Good relational data handling
+
+Scales easily
+
+Caching
+
+Redis
+
+Used for:
+
+Menu caching
+
+session tokens
+
+device status
+
+Infrastructure
+
+Cloud options:
+
+AWS / GCP / DigitalOcean
+
+Minimum services:
+
+Compute instance
+
+PostgreSQL database
+
+Object storage (menu images)
+
+4. Software Architecture
+Layered Architecture
+Presentation Layer
+   ↓
+Application Layer
+   ↓
+Service Layer
+   ↓
+Data Layer
+Component Structure
+Flutter Kiosk App
+        ↓
+REST API
+        ↓
+Python Backend Services
+        ↓
+PostgreSQL Database
+5. Kiosk Application (Flutter)
+
+This is the customer-facing interface.
+
+The kiosk device runs one Flutter app in kiosk mode.
+
+Responsibilities
+
+The kiosk app handles:
+
+menu browsing
+
+cart management
+
+payment initiation
+
+payment status display
+
+receipt printing trigger
+
+communication with backend
+
+Kiosk UI Screens
+1. Welcome Screen
+
+Purpose:
+Start ordering
+
+UI elements:
+
+Start order button
+
+Language selection (optional)
+
+2. Menu Categories
+
+Displays categories such as:
+
+Beer
+
+Whiskey
+
+Cocktails
+
+Snacks
+
+Starters
+
+3. Item List Screen
+
+Shows items within a category.
+
+Each item shows:
+
+image
+
+name
+
+price
+
+add button
+
+4. Item Detail Screen
+
+Detailed view of item.
+
+Contains:
+
+large image
+
+description
+
+price
+
+quantity selector
+
+add to cart
+
+5. Cart Screen
+
+Displays:
+
+selected items
+
+quantity
+
+total price
+
+pay button
+
+6. Payment Screen
+
+Displays:
+
+payment QR
+
+countdown timer
+
+order summary
+
+7. Payment Success Screen
+
+Displays:
+
+payment confirmation
+
+receipt printing message
+
+8. Order Complete Screen
+
+Displays:
+
+order number
+
+instructions to collect order
+
+6. Backend System (Python)
+
+The backend is the brain of the entire system.
+
+It manages:
+
+menu
+
+orders
+
+payments
+
+reporting
+
+device management
+
+Backend Architecture
+
+Use modular architecture
+
+Example structure:
+
+backend
+ ├── app
+ │   ├── api
+ │   ├── services
+ │   ├── models
+ │   ├── schemas
+ │   ├── core
+ │   └── utils
+Major Backend Modules
+1. Menu Management
+
+Handles:
+
+categories
+
+items
+
+pricing
+
+availability
+
+Admins can:
+
+add menu items
+
+disable items
+
+update price
+
+upload images
+
+2. Order Management
+
+Handles:
+
+order creation
+
+item storage
+
+pricing
+
+order lifecycle
+
+Order lifecycle example:
+
+created
+payment_pending
+payment_success
+printed
+served
+completed
+3. Payment Processing
+
+The backend handles:
+
+payment order creation
+
+QR generation
+
+webhook verification
+
+order confirmation
+
+Flow:
+
+1 kiosk creates order
+2 backend generates payment order
+3 gateway generates QR
+4 user pays
+5 gateway webhook confirms
+6 backend marks order paid
+
+4. Receipt Service
+
+Handles receipt generation.
+
+Receipt includes:
+
+pub name
+
+order number
+
+items
+
+taxes
+
+payment method
+
+Backend sends formatted data to kiosk.
+
+Kiosk sends commands to printer.
+
+5. Device Management
+
+Tracks kiosks in system.
+
+Each kiosk has:
+
+device id
+
+pub id
+
+status
+
+last heartbeat
+
+This allows monitoring:
+
+online
+
+offline
+
+error
+
+6. Reporting & Analytics
+
+Admins can view:
+
+daily revenue
+
+orders per hour
+
+best selling items
+
+kiosk usage
+
+7. Database Design
+
+Core entities:
+
+pubs
+
+kiosks
+
+menu categories
+
+menu items
+
+orders
+
+order items
+
+payments
+
+Key Tables
+
+pubs
+
+Stores pub locations.
+
+kiosks
+
+Stores device information.
+
+menu_categories
+
+Stores menu grouping.
+
+menu_items
+
+Stores individual products.
+
+orders
+
+Stores order records.
+
+order_items
+
+Stores items in each order.
+
+payments
+
+Stores payment data.
+
+8. Payment Integration
+
+Payments are handled through gateway APIs.
+
+The system generates dynamic QR codes for each order.
+
+Typical flow:
+
+Customer selects pay
+Backend generates payment request
+QR displayed on kiosk
+Customer scans using UPI app
+Gateway confirms payment
+
+9. Admin Dashboard
+
+Admin dashboard is used by pub managers.
+
+It is built using Flutter Web.
+
+Features
+
+Menu management
+
+Add or edit menu items.
+
+Order monitoring
+
+View live orders.
+
+Sales reports
+
+Daily sales
+Monthly sales
+Top items
+
+Device monitoring
+
+Check kiosk status.
+
+10. Printer Integration
+
+Each kiosk contains a thermal receipt printer.
+
+Printer type:
+
+ESC/POS compatible.
+
+The Flutter kiosk app sends raw commands.
+
+Example:
+
+print text
+
+cut paper
+
+add spacing
+
+11. Security
+Device security
+
+The kiosk runs in locked mode.
+
+Disable:
+
+keyboard shortcuts
+
+task switching
+
+system access
+
+Backend security
+
+Use:
+
+JWT authentication
+
+HTTPS
+
+webhook verification
+
+Payment security
+
+Always verify gateway signatures.
+
+12. Error Handling
+
+System must handle failures.
+
+Examples:
+
+Payment timeout
+Printer error
+Network disconnect
+
+Each must show clear message to customer.
+
+13. Monitoring
+
+The backend monitors:
+
+kiosk health
+
+payment success rate
+
+server errors
+
+response latency
+
+This allows quick troubleshooting.
+
+14. Scalability
+
+The architecture must support multiple pubs.
+
+Example:
+
+Pub A
+   ├── Kiosk 1
+   ├── Kiosk 2
+   └── Kiosk 3
+
+Pub B
+   ├── Kiosk 1
+   └── Kiosk 2
+
+All managed from one backend.
+
+15. Minimum Viable Product
+
+Your first version should include:
+
+Kiosk UI
+Menu system
+Cart
+Order creation
+UPI payment
+Receipt printing
+Admin dashboard
+Basic reporting
+
+16. Long-Term Features
+
+Future upgrades can include:
+
+mobile ordering
+table QR ordering
+loyalty program
+inventory management
+AI sales analytics
+
+17. Development Plan
+
+Phase 1
+Backend core + database
+
+Phase 2
+Flutter kiosk UI
+
+Phase 3
+Payment integration
+
+Phase 4
+Printer integration
+
+Phase 5
+Admin dashboard
+
+Phase 6
+Testing & deployment
+
+Final Perspective
+
+The kiosk hardware is just a terminal.
+
+Your real product is the software platform, which consists of:
+
+kiosk UI
+
+payment orchestration
+
+order engine
+
+menu CMS
+
+analytics
+
+device management
+
+If designed well, the same software can scale to:
+
+pubs
+
+food courts
+
+quick service restaurants
+
+stadium food kiosks
+
+malls

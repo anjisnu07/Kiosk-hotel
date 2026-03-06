@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual Environment
+venv/
+backend/venv/
+
+# Environment variables — never commit real secrets
+.env
+*.env
+
+# Database files — recreated via seed.py on fresh setup
+*.db
+*.sqlite
+*.sqlite3
+instance/
+
+# Flask-Migrate pycache (migration scripts themselves ARE committed)
+migrations/versions/__pycache__/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Node
+node_modules/
+
+# Logs
+*.log
+*.log.*
+
+# Private project notes — contains real tokens and passwords, keep local only
+PROJECT_NOTES.md
